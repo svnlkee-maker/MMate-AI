@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="lo"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InvestLao AI - Profile &amp; Payment</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script data-stitch-original-src="4a4b77ea1e351b28===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F4B',
+        'on-navy': '#FFFFFF',
+        'navy-muted': '#DBEAFE',
+        'royal': '#2457E6',
+        'on-royal': '#FFFFFF',
+        'royal-hover': '#1D4ED8',
+        'royal-tint': '#EFF6FF',
+        'emerald': '#0FA968',
+        'on-emerald': '#0B1F4B',
+        'emerald-text': '#047857',
+        'emerald-tint': '#ECFDF5',
+        'amber': '#F59E0B',
+        'warning-text': '#B45309',
+        'warning-tint': '#FFFBEB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FEF2F2',
+        'light-primary': '#2457E6',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F8FAFC',
+        'light-surface-muted': '#F1F5F9',
+        'light-on-surface': '#0B1F4B',
+        'light-on-surface-muted': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-subtle': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Lao"', 'sans-serif'],
+        'headline': ['"Noto Sans Lao"', 'sans-serif'],
+        'title': ['"Noto Sans Lao"', 'sans-serif'],
+        'body': ['"Noto Sans Lao"', 'sans-serif'],
+        'label': ['"Noto Sans Lao"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'ring-progress': '800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'ring-progress': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ring-progress': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+  <style>
+    body { font-family: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif; }
+    :focus-visible { outline: 3px solid #2457E6; outline-offset: 2px; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface-subtle text-light-on-surface flex flex-col">
+
+  <!-- Shared App Header -->
+  <header class="bg-navy text-on-navy">
+    <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
+        <a href="../investment-analyzer/InvestmentRiskAnalyzer.html" class="flex items-center gap-gutter-sm font-display text-title-md text-on-navy">
+          <span class="w-8 h-8 rounded bg-emerald grid place-items-center text-on-emerald font-display text-label-lg">IL</span>
+          <span>InvestLao AI</span>
+        </a>
+        <nav class="flex items-center gap-gutter-xs flex-wrap" aria-label="Primary">
+          <a href="../investment-analyzer/InvestmentRiskAnalyzer.html" data-i="nav1" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted hover:text-on-navy hover:bg-royal-hover transition-colors duration-state-change">ວິເຄາະການລົງທຶນ</a>
+          <a href="../export-guide/ExportFromLaos.html" data-i="nav2" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted hover:text-on-navy hover:bg-royal-hover transition-colors duration-state-change">ສົ່ງອອກສິນຄ້າ</a>
+          <a href="../business-deep-dive/InDepthBusinessAnalysis.html" data-i="nav3" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted hover:text-on-navy hover:bg-royal-hover transition-colors duration-state-change">ວິເຄາະເຊີງລຶກ</a>
+          <a href="../legal-tax-guide/BusinessLawsAndTax.html" data-i="nav4" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted hover:text-on-navy hover:bg-royal-hover transition-colors duration-state-change">ກົດໝາຍ ແລະ ພາສີ</a>
+          <a href="ProfileAndBilling.html" aria-current="page" data-i="nav5" class="px-gutter-md py-1.5 rounded font-label text-label-sm bg-royal text-on-royal">ບັນຊີ &amp; ຊຳລະເງິນ</a>
+        </nav>
+      </div>
+      <div class="flex gap-gutter-xs" role="group" aria-label="Language" id="langs">
+        <button type="button" data-l="lo" class="px-gutter-md py-1.5 rounded font-label text-label-sm bg-light-surface text-light-on-surface">ລາວ</button>
+        <button type="button" data-l="en" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted hover:text-on-navy">EN</button>
+        <button type="button" data-l="zh" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted hover:text-on-navy">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Account Summary Banner -->
+  <section class="bg-navy text-on-navy pt-gutter-lg pb-gutter-xl">
+    <div class="max-w-6xl mx-auto px-gutter-md sm:px-page-margin flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <div id="avatarInit" class="w-16 h-16 rounded-full bg-emerald text-on-emerald grid place-items-center font-display text-headline-md shrink-0">SK</div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 id="heroName" class="font-display text-headline-lg text-on-navy" data-design-text-token="headline-lg">ສົມຊາຍ ແກ້ວມະນີ</h1>
+            <span class="inline-flex items-center gap-gutter-xs bg-emerald-tint text-emerald-text rounded-full px-gutter-sm py-0.5 font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+              <span data-i="verified">ຢືນຢັນອີເມວແລ້ວ</span>
+            </span>
+          </div>
+          <p id="heroMeta" class="font-body text-body-md text-navy-muted">somchai@mekongventures.la · Mekong Ventures Co., Ltd.</p>
+        </div>
+      </div>
+      <a href="Login.html" id="signOutLink" class="inline-flex items-center gap-gutter-xs border border-navy-muted/40 hover:border-on-navy text-on-navy font-label text-label-sm rounded px-gutter-md py-2 self-start sm:self-center transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span data-i="signOut">ອອກຈາກລະບົບ</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-xl grid lg:grid-cols-12 gap-gutter-xl items-start">
+
+    <!-- Left Column: Account Owner Profile -->
+    <section class="lg:col-span-5 bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded bg-royal-tint text-royal grid place-items-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-i="profT">ຂໍ້ມູນເຈົ້າຂອງບັນຊີ (Profile)</h2>
+          <p class="font-body text-label-sm text-light-on-surface-muted" data-i="profS">ອັບເດດຂໍ້ມູນສ່ວນຕົວ ແລະ ຂໍ້ມູນນິຕິບຸກຄົນຂອງທ່ານ</p>
+        </div>
+      </div>
+
+      <form id="profileForm" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="pName" class="font-label text-label-lg text-light-on-surface" data-i="fName">ຊື່ ແລະ ນາມສະກຸນ</label>
+          <input id="pName" type="text" required class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md text-light-on-surface">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="pEmail" class="font-label text-label-lg text-light-on-surface" data-i="fEmail">ອີເມວບັນຊີ</label>
+          <input id="pEmail" type="email" required class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md text-light-on-surface">
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pPhone" class="font-label text-label-lg text-light-on-surface" data-i="fPhone">ເບີໂທ / WhatsApp</label>
+            <input id="pPhone" type="tel" class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md text-light-on-surface tabular-nums">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pRole" class="font-label text-label-lg text-light-on-surface" data-i="fRole">ຖານະນັກລົງທຶນ</label>
+            <select id="pRole" class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md text-light-on-surface"></select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="pComp" class="font-label text-label-lg text-light-on-surface" data-i="fComp">ຊື່ບໍລິສັດ / ອົງກອນ</label>
+          <input id="pComp" type="text" class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md text-light-on-surface">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="pProv" class="font-label text-label-lg text-light-on-surface" data-i="fProv">ແຂວງເປົ້າໝາຍການລົງທຶນ</label>
+          <select id="pProv" class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md text-light-on-surface"></select>
+        </div>
+
+        <div id="profSaved" class="hidden rounded p-gutter-sm bg-emerald-tint text-emerald-text font-label text-label-sm flex items-center gap-gutter-xs" role="status">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span data-i="savedMsg">ບັນທຶກຂໍ້ມູນໂປຣຟາຍຮຽບຮ້ອຍແລ້ວ</span>
+        </div>
+
+        <button type="submit" class="w-full bg-royal hover:bg-royal-hover text-on-royal font-label text-label-lg rounded py-2.5 px-gutter-md inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+          <span data-i="saveBtn">ບັນທຶກຂໍ້ມູນໂປຣຟາຍ</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Column: Payment & Billing -->
+    <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+      <!-- Active Plan / Unlock Status -->
+      <section class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-muted" data-i="planL">ແພັກເກດປັດຈຸບັນ</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h2 id="planTitle" class="font-headline text-headline-md text-light-on-surface">ບັນຊີພື້ນຖານ (Free Tier)</h2>
+            <span id="planBadge" class="bg-warning-tint text-warning-text font-label text-label-sm rounded-full px-gutter-sm py-0.5">ລໍຖ້າປົດລັອກ</span>
+          </div>
+          <p id="planSub" class="font-body text-body-md text-light-on-surface-muted" data-i="planSubFree">ຊຳລະ $50 ເພື່ອປົດລັອກບົດວິເຄາະເຊີງລຶກ 5 ປີ ແລະ ດາວໂຫຼດຂໍ້ມູນຄ່າທຳນຽມທັງໝົດ.</p>
+        </div>
+        <div class="shrink-0 flex flex-col items-start sm:items-end gap-gutter-xs">
+          <span class="font-display text-headline-lg text-royal tabular-nums">$50.00</span>
+          <span class="font-label text-label-sm text-light-on-surface-muted" data-i="oneTime">ຊຳລະຄັ້ງດຽວ / ຕະຫຼອດຊີບ</span>
+        </div>
+      </section>
+
+      <!-- Payment Checkout Card -->
+      <section class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded bg-emerald-tint text-emerald-text grid place-items-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-i="payT">ຊຳລະເງິນ (Payment)</h2>
+            <p class="font-body text-label-sm text-light-on-surface-muted" data-i="payS">ເລືອກຊ່ອງທາງການຊຳລະເງິນທີ່ສະດວກສຳລັບທ່ານ</p>
+          </div>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div class="grid sm:grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Payment Method">
+          <button type="button" data-pm="bcel" class="pm-btn border border-royal bg-royal-tint text-light-on-surface rounded p-gutter-md flex flex-col items-start gap-gutter-xs text-left">
+            <span class="material-symbols-outlined text-title-md text-royal" aria-hidden="true">qr_code_2</span>
+            <span class="font-label text-label-lg" data-i="pm1">BCEL One QR</span>
+            <span class="font-body text-label-sm text-light-on-surface-muted">Lao QR Pay</span>
+          </button>
+          <button type="button" data-pm="card" class="pm-btn border border-light-outline-subtle bg-light-surface text-light-on-surface rounded p-gutter-md flex flex-col items-start gap-gutter-xs text-left hover:border-royal">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-muted" aria-hidden="true">credit_card</span>
+            <span class="font-label text-label-lg" data-i="pm2">Visa / Mastercard</span>
+            <span class="font-body text-label-sm text-light-on-surface-muted tabular-nums">•••• 4821</span>
+          </button>
+          <button type="button" data-pm="bank" class="pm-btn border border-light-outline-subtle bg-light-surface text-light-on-surface rounded p-gutter-md flex flex-col items-start gap-gutter-xs text-left hover:border-royal">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-muted" aria-hidden="true">account_balance</span>
+            <span class="font-label text-label-lg" data-i="pm3">ໂອນຜ່ານທະນາຄານ</span>
+            <span class="font-body text-label-sm text-light-on-surface-muted">BCEL / LDB / JDB</span>
+          </button>
+        </div>
+
+        <!-- Method Detail Panel -->
+        <div id="pmPanel" class="bg-light-surface-subtle border border-light-outline-subtle rounded p-gutter-md"></div>
+
+        <div id="paySuccess" class="hidden rounded p-gutter-sm bg-emerald-tint text-emerald-text font-label text-label-sm flex items-center gap-gutter-xs" role="status">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span data-i="payDoneMsg">ຊຳລະເງິນ $50.00 ສຳເລັດແລ້ວ! ບົດວິເຄາະເຊີງລຶກຖືກປົດລັອກແລ້ວ.</span>
+        </div>
+
+        <button type="button" id="payNowBtn" class="w-full bg-emerald hover:opacity-95 text-on-emerald font-label text-label-lg rounded py-3 px-gutter-md inline-flex items-center justify-center gap-gutter-sm transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+          <span data-i="payBtn">ຢືນຢັນການຊຳລະເງິນ $50.00</span>
+        </button>
+      </section>
+
+      <!-- Billing History Table -->
+      <section class="bg-light-surface border border-light-outline-subtle rounded-md overflow-hidden">
+        <div class="p-gutter-lg border-b border-light-outline-subtle flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-i="histT">ປະຫວັດການຊຳລະເງິນ</h2>
+          <span class="font-label text-label-sm text-light-on-surface-muted" data-i="histSub">ໃບບິນທັງໝົດ</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-subtle border-b border-light-outline-subtle font-label text-label-sm text-light-on-surface-muted">
+                <th class="py-gutter-sm px-gutter-md" data-i="hCol1">ເລກທີໃບບິນ</th>
+                <th class="py-gutter-sm px-gutter-md" data-i="hCol2">ລາຍການ</th>
+                <th class="py-gutter-sm px-gutter-md" data-i="hCol3">ຊ່ອງທາງ</th>
+                <th class="py-gutter-sm px-gutter-md text-right" data-i="hCol4">ຈຳນວນເງິນ</th>
+                <th class="py-gutter-sm px-gutter-md text-right" data-i="hCol5">ສະຖານະ</th>
+              </tr>
+            </thead>
+            <tbody id="billRows" class="divide-y divide-light-outline-subtle font-body text-body-md"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bg-light-surface border-t border-light-outline-subtle text-center font-body text-label-sm text-light-on-surface-muted pt-gutter-lg pb-24 px-gutter-md" data-i="disc" data-design-text-token="label-sm">
+    ຂໍ້ມູນໃນ Demo ນີ້ເປັນຂໍ້ມູນຈຳລອງ ບໍ່ແມ່ນຄຳປຶກສາທາງກົດໝາຍ. ກະລຸນາກວດສອບກັບໜ່ວຍງານທາງການ.
+  </footer>
+
+  <!-- Floating Chat Button & Drawer (hidden until signed in) -->
+  <button type="button" id="fab" class="hidden fixed right-4 bottom-4 z-40 inline-flex items-center gap-gutter-sm bg-royal hover:bg-royal-hover text-on-royal font-label text-label-lg rounded-full px-gutter-lg py-3 shadow-lg transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+    <span data-i="chatB" data-design-text-token="label-lg">ແຊັດ</span>
+  </button>
+
+  <aside id="chat" class="hidden fixed z-50 right-0 bottom-0 sm:right-4 sm:bottom-4 w-full sm:w-96 h-[32rem] max-h-screen bg-light-surface border border-light-outline-subtle rounded-t-md sm:rounded-md shadow-2xl flex flex-col" aria-label="Chat">
+    <div class="bg-navy text-on-navy rounded-t-md p-gutter-md flex items-center gap-gutter-sm">
+      <select id="cp" class="flex-1 text-light-on-surface bg-light-surface rounded p-1.5 font-body text-body-md" aria-label="Partner"></select>
+      <button type="button" data-x2 class="w-8 h-8 grid place-items-center rounded text-on-navy hover:bg-royal-hover" aria-label="Close">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="cm" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm bg-light-surface-subtle" aria-live="polite"></div>
+    <p class="font-body text-label-sm text-light-on-surface-muted px-gutter-md pt-gutter-xs" data-i="chatN" data-design-text-token="label-sm"></p>
+    <div class="p-gutter-md flex gap-gutter-sm">
+      <input id="ci" class="flex-1 border border-light-outline rounded p-2 font-body text-body-md text-light-on-surface bg-light-surface" data-ph="ph">
+      <button type="button" id="cs" class="bg-royal hover:bg-royal-hover text-on-royal font-label text-label-lg rounded px-gutter-md" data-i="send" data-design-text-token="label-lg"></button>
+    </div>
+  </aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const T={
+  lo:{nav1:"ວິເຄາະການລົງທຶນ",nav2:"ສົ່ງອອກສິນຄ້າ",nav3:"ວິເຄາະເຊີງລຶກ",nav4:"ກົດໝາຍ ແລະ ພາສີ",nav5:"ບັນຊີ & ຊຳລະເງິນ",
+    verified:"ຢືນຢັນອີເມວແລ້ວ",signOut:"ອອກຈາກລະບົບ",
+    profT:"ຂໍ້ມູນເຈົ້າຂອງບັນຊີ (Profile)",profS:"ອັບເດດຂໍ້ມູນສ່ວນຕົວ ແລະ ຂໍ້ມູນນິຕິບຸກຄົນຂອງທ່ານ",
+    fName:"ຊື່ ແລະ ນາມສະກຸນ",fEmail:"ອີເມວບັນຊີ",fPhone:"ເບີໂທ / WhatsApp",fRole:"ຖານະນັກລົງທຶນ",fComp:"ຊື່ບໍລິສັດ / ອົງກອນ",fProv:"ແຂວງເປົ້າໝາຍການລົງທຶນ",
+    saveBtn:"ບັນທຶກຂໍ້ມູນໂປຣຟາຍ",savedMsg:"ບັນທຶກຂໍ້ມູນໂປຣຟາຍຮຽບຮ້ອຍແລ້ວ",
+    planL:"ແພັກເກດປັດຈຸບັນ",planFree:"ບັນຊີພື້ນຖານ (Free Tier)",planPro:"ບັນຊີ Pro (ປົດລັອກບົດວິເຄາະແລ້ວ)",
+    badgePending:"ລໍຖ້າປົດລັອກ",badgeUnlocked:"ປົດລັອກແລ້ວ",
+    planSubFree:"ຊຳລະ $50 ເພື່ອປົດລັອກບົດວິເຄາະເຊີງລຶກ 5 ປີ ແລະ ຂໍ້ມູນຄ່າທຳນຽມທັງໝົດ.",
+    planSubPro:"ທ່ານສາມາດເຂົ້າເບິ່ງບົດວິເຄາະເຊີງລຶກ ແລະ ເອກະສານທັງໝົດໄດ້ບໍ່ຈຳກັດ.",
+    oneTime:"ຊຳລະຄັ້ງດຽວ / ຕະຫຼອດຊີບ",
+    payT:"ຊຳລະເງິນ (Payment)",payS:"ເລືອກຊ່ອງທາງການຊຳລະເງິນທີ່ສະດວກສຳລັບທ່ານ",
+    pm1:"BCEL One QR",pm2:"Visa / Mastercard",pm3:"ໂອນຜ່ານທະນາຄານ",
+    payBtn:"ຢືນຢັນການຊຳລະເງິນ $50.00",payBtnDone:"ຊຳລະເງິນເພີ່ມເຕີມ / ຊື້ລາຍງານໃໝ່ ($50.00)",
+    payDoneMsg:"ຊຳລະເງິນ $50.00 ສຳເລັດແລ້ວ! ບົດວິເຄາະເຊີງລຶກຖືກປົດລັອກແລ້ວ.",
+    qrHint:"ສະແກນ QR ດ້ວຍແອັບ BCEL One ຫຼື ທະນາຄານໃນລາວ (Demo)",
+    cardNumL:"ເລກບັດ (Demo)",cardExpL:"ວັນໝົດອາຍຸ",cardCvcL:"CVC",
+    bankNameL:"ທະນາຄານ:",bankAccL:"ເລກບັນຊີ:",bankRefL:"ລະຫັດອ້າງອີງ:",
+    histT:"ປະຫວັດການຊຳລະເງິນ",histSub:"ໃບບິນທັງໝົດ",
+    hCol1:"ເລກທີໃບບິນ",hCol2:"ລາຍການ",hCol3:"ຊ່ອງທາງ",hCol4:"ຈຳນວນເງິນ",hCol5:"ສະຖານະ",
+    paid:"ຊຳລະແລ້ວ",
+    roles:{foreign:"ນັກລົງທຶນຕ່າງປະເທດ",local:"ຜູ້ປະກອບການພາຍໃນ",sez:"ຕົວແທນເຂດ SEZ"},
+    provs:{vte:"ນະຄອນຫຼວງວຽງຈັນ",lpb:"ຫຼວງພະບາງ",svk:"ສະຫວັນນະເຂດ",cps:"ຈຳປາສັກ"},
+    chatB:"ແຊັດ",chatN:"Demo: ຄຳຕອບເປັນແບບອັດຕະໂນມັດ ເພື່ອສະແດງຮູບແບບ",ph:"ພິມຂໍ້ຄວາມ...",send:"ສົ່ງ",
+    disc:"ຂໍ້ມູນໃນ Demo ນີ້ເປັນຂໍ້ມູນຈຳລອງ ບໍ່ແມ່ນຄຳປຶກສາທາງກົດໝາຍ. ກະລຸນາກວດສອບກັບໜ່ວຍງານທາງການ.",
+    reply:["ສະບາຍດີ, ທີມງານບັນຊີພ້ອມຊ່ວຍທ່ານເລື່ອງໃບບິນ ແລະ ການຊຳລະເງິນ.","ທ່ານສາມາດດາວໂຫຼດຂໍ້ມູນໃບບິນຜ່ານແຖບເຄື່ອງມືໄດ້ເລີຍ."]},
+  en:{nav1:"Risk & Law",nav2:"Export Guide",nav3:"Deep Analysis",nav4:"Laws & Tax",nav5:"Account & Billing",
+    verified:"Email Verified",signOut:"Sign Out",
+    profT:"Account Owner Profile",profS:"Update your personal and corporate entity details",
+    fName:"Full Name",fEmail:"Account Email",fPhone:"Phone / WhatsApp",fRole:"Investor Role",fComp:"Company / Organization",fProv:"Target Investment Province",
+    saveBtn:"Save Profile",savedMsg:"Profile details saved successfully",
+    planL:"Current Plan",planFree:"Basic Account (Free Tier)",planPro:"Pro Account (Deep Analysis Unlocked)",
+    badgePending:"Pending Unlock",badgeUnlocked:"Unlocked",
+    planSubFree:"Pay $50 once to unlock 5-year financial projections and full licensing fee tables.",
+    planSubPro:"You have full access to In-Depth Business Analysis and legal checklists.",
+    oneTime:"One-time payment / Lifetime access",
+    payT:"Payment & Checkout",payS:"Choose your preferred payment method below",
+    pm1:"BCEL One QR",pm2:"Visa / Mastercard",pm3:"Bank Transfer",
+    payBtn:"Confirm Payment $50.00",payBtnDone:"Purchase Additional Report ($50.00)",
+    payDoneMsg:"Payment of $50.00 succeeded! In-Depth Business Analysis is now unlocked.",
+    qrHint:"Scan with BCEL One or any Lao QR banking app (Demo)",
+    cardNumL:"Card Number (Demo)",cardExpL:"Expiry",cardCvcL:"CVC",
+    bankNameL:"Bank:",bankAccL:"Account No:",bankRefL:"Reference:",
+    histT:"Billing & Payment History",histSub:"All invoices",
+    hCol1:"Invoice ID",hCol2:"Description",hCol3:"Method",hCol4:"Amount",hCol5:"Status",
+    paid:"Paid",
+    roles:{foreign:"Foreign Investor",local:"Local Business Owner",sez:"SEZ Operator"},
+    provs:{vte:"Vientiane Capital",lpb:"Luang Prabang",svk:"Savannakhet",cps:"Champasak"},
+    chatB:"Chat",chatN:"Demo: replies are automatic to show the flow",ph:"Type a message...",send:"Send",
+    disc:"Data in this demo is simulated and is not legal advice. Verify with official agencies.",
+    reply:["Hello! Our billing team can assist with invoices or BCEL One payments.","Your payment status updates immediately after confirmation."]},
+  zh:{nav1:"风险与法律",nav2:"出口指南",nav3:"深度分析",nav4:"法律与税务",nav5:"账户与支付",
+    verified:"邮箱已验证",signOut:"退出登录",
+    profT:"账户所有者资料",profS:"更新您的个人与企业主体信息",
+    fName:"姓名",fEmail:"账户邮箱",fPhone:"电话 / WhatsApp",fRole:"投资者身份",fComp:"公司 / 机构名称",fProv:"目标投资省份",
+    saveBtn:"保存个人资料",savedMsg:"个人资料已保存",
+    planL:"当前套餐",planFree:"基础账户（免费版）",planPro:"专业账户（已解锁深度分析）",
+    badgePending:"待解锁",badgeUnlocked:"已解锁",
+    planSubFree:"一次性支付 $50 解锁 5 年财务预测与完整牌照费用明细。",
+    planSubPro:"您已拥有深度商业分析与法律文件清单完整权限。",
+    oneTime:"一次性付款 / 永久有效",
+    payT:"在线支付",payS:"请选择方便的付款方式",
+    pm1:"BCEL One 二维码",pm2:"Visa / Mastercard",pm3:"银行转账",
+    payBtn:"确认支付 $50.00",payBtnDone:"购买额外行业报告 ($50.00)",
+    payDoneMsg:"成功支付 $50.00！深度商业分析已解锁。",
+    qrHint:"使用 BCEL One 或老挝银行 App 扫码支付（演示）",
+    cardNumL:"卡号（演示）",cardExpL:"有效期",cardCvcL:"安全码",
+    bankNameL:"开户行：",bankAccL:"账号：",bankRefL:"附言参考号：",
+    histT:"账单与支付记录",histSub:"全部发票",
+    hCol1:"账单编号",hCol2:"项目内容",hCol3:"支付方式",hCol4:"金额",hCol5:"状态",
+    paid:"已支付",
+    roles:{foreign:"外商投资者",local:"本地企业主",sez:"经济特区运营方"},
+    provs:{vte:"万象市",lpb:"琅勃拉邦",svk:"沙湾拿吉",cps:"占巴塞"},
+    chatB:"聊天",chatN:"演示：回复为自动生成，仅展示流程",ph:"输入消息...",send:"发送",
+    disc:"本演示数据均为模拟，不构成法律意见。请向官方机构核实。",
+    reply:["您好，账单与支付团队随时为您服务。","支付确认后系统将立即解锁相应权限。"]}
+};
+
+const PT=[
+  {n:"Mekong Legal Partners",k:{lo:"ບໍລິສັດກົດໝາຍ",en:"Law firm",zh:"律师事务所"}},
+  {n:"Lan Xang Accounting",k:{lo:"ບໍລິສັດບັນຊີ",en:"Accounting firm",zh:"会计事务所"}},
+  {n:"Indochina Export Marketing",k:{lo:"ບໍລິສັດການຕະຫຼາດ/ສົ່ງອອກ",en:"Export marketing agency",zh:"出口营销公司"}},
+  {n:"Savan SEZ Agents",k:{lo:"ຕົວແທນເຂດເສດຖະກິດພິເສດ",en:"SEZ agent",zh:"经济特区代理"}}
+];
+
+let lang="lo";
+try{const saved=localStorage.getItem("investlao_lang");if(saved&&T[saved])lang=saved;}catch(e){}
+
+let user={
+  name:"ສົມຊາຍ ແກ້ວມະນີ",
+  email:"somchai@mekongventures.la",
+  phone:"+856 20 5589 4412",
+  role:"foreign",
+  comp:"Mekong Ventures Co., Ltd.",
+  prov:"vte",
+  unlocked:false
+};
+try{
+  const savedU=JSON.parse(localStorage.getItem("investlao_user")||"null");
+  if(savedU)user={...user,...savedU};
+}catch(e){}
+
+let pm="bcel";
+let invoices=[
+  {id:"INV-2026-014",item:{lo:"ຄ່າທຳນຽມກວດສອບເອກະສານ",en:"Legal Checklist Pack",zh:"法律文件清单包"},method:"BCEL One QR",amt:"$15.00"},
+  {id:"INV-2026-009",item:{lo:"ລາຍງານຄວາມສ່ຽງເບື້ອງຕົ້ນ",en:"Initial Risk Brief",zh:"初步风险简报"},method:"Visa •••• 4821",amt:"$0.00"}
+];
+const MSG=PT.map(()=>[]);let cur=0;
+
+function initials(n){
+  const parts=n.trim().split(/\s+/).filter(Boolean);
+  if(!parts.length)return "IL";
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+
+function fill(){
+  const t=T[lang];
+  const opt=(el,arr)=>{$(el).innerHTML=arr.map(([k,x])=>`<option value="${k}">${x}</option>`).join("");};
+  opt("#pRole",Object.entries(t.roles));
+  opt("#pProv",Object.entries(t.provs));
+  $("#pName").value=user.name;
+  $("#pEmail").value=user.email;
+  $("#pPhone").value=user.phone;
+  $("#pRole").value=user.role;
+  $("#pComp").value=user.comp;
+  $("#pProv").value=user.prov;
+
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]);
+  document.documentElement.lang=lang;
+  document.querySelectorAll("#langs button").forEach(b=>b.className="px-gutter-md py-1.5 rounded font-label text-label-sm "+(b.dataset.l===lang?"bg-light-surface text-light-on-surface":"text-navy-muted hover:text-on-navy"));
+  renderState();
+  chatR();
+}
+
+function renderState(){
+  const t=T[lang];
+  $("#avatarInit").textContent=initials(user.name);
+  $("#heroName").textContent=user.name;
+  $("#heroMeta").textContent=`${user.email} · ${user.comp}`;
+
+  $("#planTitle").textContent=user.unlocked?t.planPro:t.planFree;
+  $("#planBadge").textContent=user.unlocked?t.badgeUnlocked:t.badgePending;
+  $("#planBadge").className="font-label text-label-sm rounded-full px-gutter-sm py-0.5 "+(user.unlocked?"bg-emerald-tint text-emerald-text":"bg-warning-tint text-warning-text");
+  $("#planSub").textContent=user.unlocked?t.planSubPro:t.planSubFree;
+  $("#payNowBtn span:last-child").textContent=user.unlocked?t.payBtnDone:t.payBtn;
+
+  document.querySelectorAll(".pm-btn").forEach(b=>{
+    const active=b.dataset.pm===pm;
+    b.className="pm-btn border rounded p-gutter-md flex flex-col items-start gap-gutter-xs text-left transition-colors duration-state-change "+(active?"border-royal bg-royal-tint text-light-on-surface":"border-light-outline-subtle bg-light-surface text-light-on-surface hover:border-royal");
+    b.querySelector(".material-symbols-outlined").className="material-symbols-outlined text-title-md "+(active?"text-royal":"text-light-on-surface-muted");
+  });
+
+  if(pm==="bcel"){
+    $("#pmPanel").innerHTML=`<div class="flex flex-col sm:flex-row items-center gap-gutter-md">
+      <div class="w-24 h-24 rounded bg-light-surface border border-light-outline-subtle grid place-items-center shrink-0">
+        <span class="material-symbols-outlined text-display-lg text-navy" aria-hidden="true">qr_code_2</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-light-on-surface">InvestLao AI · BCEL OnePay</span>
+        <p class="font-body text-body-md text-light-on-surface-muted">${t.qrHint}</p>
+        <span class="font-label text-label-sm text-royal tabular-nums">MERCHANT ID: LAO-INV-88201</span>
+      </div>
+    </div>`;
+  }else if(pm==="card"){
+    $("#pmPanel").innerHTML=`<div class="grid sm:grid-cols-3 gap-gutter-md">
+      <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+        <label class="font-label text-label-sm text-light-on-surface-muted">${t.cardNumL}</label>
+        <input type="text" value="4532 •••• •••• 4821" readonly class="border border-light-outline rounded p-2 bg-light-surface font-body text-body-md tabular-nums">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-sm text-light-on-surface-muted">${t.cardExpL}</label>
+          <input type="text" value="09/28" readonly class="border border-light-outline rounded p-2 bg-light-surface font-body text-body-md tabular-nums">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-sm text-light-on-surface-muted">${t.cardCvcL}</label>
+          <input type="text" value="•••" readonly class="border border-light-outline rounded p-2 bg-light-surface font-body text-body-md tabular-nums">
+        </div>
+      </div>
+    </div>`;
+  }else{
+    $("#pmPanel").innerHTML=`<div class="flex flex-col gap-gutter-xs font-body text-body-md">
+      <div class="flex justify-between gap-gutter-sm"><span class="text-light-on-surface-muted">${t.bankNameL}</span><span class="font-label text-light-on-surface">BCEL (Banque Pour Le Commerce Exterieur Lao)</span></div>
+      <div class="flex justify-between gap-gutter-sm"><span class="text-light-on-surface-muted">${t.bankAccL}</span><span class="font-label text-royal tabular-nums">010-12-00-089142-001 (USD)</span></div>
+      <div class="flex justify-between gap-gutter-sm"><span class="text-light-on-surface-muted">${t.bankRefL}</span><span class="font-label text-light-on-surface tabular-nums">INV-${user.email.split("@")[0].toUpperCase()}</span></div>
+    </div>`;
+  }
+
+  $("#billRows").innerHTML=invoices.map(inv=>`<tr class="hover:bg-light-surface-subtle">
+    <td class="py-gutter-sm px-gutter-md font-label text-light-on-surface tabular-nums">${inv.id}</td>
+    <td class="py-gutter-sm px-gutter-md text-light-on-surface">${inv.item[lang]}</td>
+    <td class="py-gutter-sm px-gutter-md text-light-on-surface-muted">${inv.method}</td>
+    <td class="py-gutter-sm px-gutter-md text-right font-label text-light-on-surface tabular-nums">${inv.amt}</td>
+    <td class="py-gutter-sm px-gutter-md text-right"><span class="inline-block bg-emerald-tint text-emerald-text font-label text-label-sm rounded-full px-gutter-sm py-0.5">${t.paid}</span></td>
+  </tr>`).join("");
+}
+
+$("#profileForm").onsubmit=e=>{
+  e.preventDefault();
+  user.name=$("#pName").value.trim()||user.name;
+  user.email=$("#pEmail").value.trim()||user.email;
+  user.phone=$("#pPhone").value.trim();
+  user.role=$("#pRole").value;
+  user.comp=$("#pComp").value.trim();
+  user.prov=$("#pProv").value;
+  try{localStorage.setItem("investlao_user",JSON.stringify(user));}catch(err){}
+  $("#profSaved").classList.remove("hidden");
+  renderState();
+};
+
+$("#payNowBtn").onclick=()=>{
+  user.unlocked=true;
+  const methodLabel=pm==="bcel"?"BCEL One QR":(pm==="card"?"Visa •••• 4821":"Bank Transfer");
+  const nextId="INV-2026-0"+(15+invoices.length);
+  invoices.unshift({
+    id:nextId,
+    item:{lo:"ປົດລັອກບົດວິເຄາະເຊີງລຶກ 5 ປີ",en:"In-Depth Business Analysis Unlock",zh:"解锁 5 年深度商业分析"},
+    method:methodLabel,
+    amt:"$50.00"
+  });
+  try{localStorage.setItem("investlao_user",JSON.stringify(user));}catch(err){}
+  $("#paySuccess").classList.remove("hidden");
+  renderState();
+};
+
+function isSignedIn(){
+  try{const u=JSON.parse(localStorage.getItem("investlao_user")||"null");return !!(u&&u.signedIn);}catch(e){return false;}
+}
+function syncChatAuth(){
+  const ok=isSignedIn();
+  if(!ok){$("#fab").classList.add("hidden");$("#chat").classList.add("hidden");}
+  else if($("#chat").classList.contains("hidden")){$("#fab").classList.remove("hidden");}
+}
+
+function chatR(){
+  $("#cp").innerHTML=PT.map((p,i)=>`<option value="${i}" ${i===cur?"selected":""}>${p.n} (${p.k[lang]})</option>`).join("");
+  $("#cm").innerHTML=MSG[cur].map(m=>`<div class="flex ${m.me?"justify-end":""}"><div class="max-w-[80%] rounded-md px-gutter-md py-gutter-sm font-body text-body-md ${m.me?"bg-royal text-on-royal":"bg-light-surface border border-light-outline-subtle text-light-on-surface"}">${m.t.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</div></div>`).join("");
+  $("#cm").scrollTop=1e6;
+}
+function openChat(i){if(!isSignedIn())return;cur=i;$("#chat").classList.remove("hidden");$("#fab").classList.add("hidden");chatR();$("#ci").focus();}
+function sendC(){
+  const v=$("#ci").value.trim();if(!v)return;
+  const k=cur;MSG[k].push({me:1,t:v});$("#ci").value="";chatR();
+  setTimeout(()=>{const r=T[lang].reply;MSG[k].push({t:r[Math.min(Math.floor(MSG[k].length/2),r.length-1)]});if(cur===k)chatR();},700);
+}
+$("#signOutLink").onclick=()=>{
+  user.signedIn=false;
+  try{localStorage.setItem("investlao_user",JSON.stringify(user));}catch(err){}
+};
+$("#fab").onclick=()=>openChat(cur);
+$("#cs").onclick=sendC;
+$("#ci").onkeydown=e=>{if(e.key==="Enter")sendC();};
+$("#cp").onchange=e=>{cur=+e.target.value;chatR();};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.l){lang=b.dataset.l;try{localStorage.setItem("investlao_lang",lang);}catch(err){}fill();}
+  else if(b.dataset.pm){pm=b.dataset.pm;renderState();}
+  else if(b.dataset.x2!==undefined){$("#chat").classList.add("hidden");syncChatAuth();}
+});
+
+fill();
+syncChatAuth();
+</script>
+
+
+</body></html>

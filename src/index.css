@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1F4B;
+  --color-on-navy: #FFFFFF;
+  --color-navy-muted: #DBEAFE;
+  --color-royal: #2457E6;
+  --color-on-royal: #FFFFFF;
+  --color-royal-hover: #1D4ED8;
+  --color-royal-tint: #EFF6FF;
+  --color-emerald: #0FA968;
+  --color-on-emerald: #0B1F4B;
+  --color-emerald-text: #047857;
+  --color-emerald-tint: #ECFDF5;
+  --color-amber: #F59E0B;
+  --color-warning-text: #B45309;
+  --color-warning-tint: #FFFBEB;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-tint: #FEF2F2;
+  --color-light-primary: #2457E6;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-secondary: #047857;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-subtle: #F8FAFC;
+  --color-light-surface-muted: #F1F5F9;
+  --color-light-on-surface: #0B1F4B;
+  --color-light-on-surface-muted: #475569;
+  --color-light-outline: #CBD5E1;
+  --color-light-outline-subtle: #E2E8F0;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif;
+  --font-headline: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif;
+  --font-title: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif;
+  --font-label: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 800;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 26px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0px;
+  --text-label-sm--font-weight: 600;
+}
+
+@layer base {
+  body {
+    font-family: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 3px solid #2457E6;
+    outline-offset: 2px;
+  }
+}
+
+.ring-arc {
+  transition: stroke-dashoffset 0.8s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes sp {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: sp 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 3s;
+  }
+  .ring-arc {
+    transition-duration: 0.1s;
+  }
+}

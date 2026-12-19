@@ -1,0 +1,577 @@
+<!DOCTYPE html><html lang="lo"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InvestLao AI — ວິເຄາະທຸລະກິດເຊີງລຶກ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4a4b77ea1e351b28===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F4B',
+        'on-navy': '#FFFFFF',
+        'navy-muted': '#DBEAFE',
+        'royal': '#2457E6',
+        'on-royal': '#FFFFFF',
+        'royal-hover': '#1D4ED8',
+        'royal-tint': '#EFF6FF',
+        'emerald': '#0FA968',
+        'on-emerald': '#0B1F4B',
+        'emerald-text': '#047857',
+        'emerald-tint': '#ECFDF5',
+        'amber': '#F59E0B',
+        'warning-text': '#B45309',
+        'warning-tint': '#FFFBEB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FEF2F2',
+        'light-primary': '#2457E6',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#F8FAFC',
+        'light-surface-muted': '#F1F5F9',
+        'light-on-surface': '#0B1F4B',
+        'light-on-surface-muted': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-subtle': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Lao"', 'sans-serif'],
+        'headline': ['"Noto Sans Lao"', 'sans-serif'],
+        'title': ['"Noto Sans Lao"', 'sans-serif'],
+        'body': ['"Noto Sans Lao"', 'sans-serif'],
+        'label': ['"Noto Sans Lao"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'ring-progress': '800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'ring-progress': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ring-progress': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700;800&amp;family=Noto+Sans+SC:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Noto Sans Lao", "Noto Sans SC", system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
+
+  <!-- Shared App Shell Header -->
+  <header class="bg-navy text-on-navy">
+    <div class="max-w-6xl mx-auto px-gutter-md min-h-16 py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg flex-wrap">
+        <a href="../investment-analyzer/InvestmentRiskAnalyzer.html" class="flex items-center gap-gutter-sm font-headline text-title-md text-on-navy">
+          <span class="w-8 h-8 rounded bg-emerald text-on-emerald grid place-items-center font-headline text-label-lg">IL</span>
+          <span data-design-text-token="title-md">InvestLao AI</span>
+        </a>
+        <nav class="flex items-center gap-gutter-xs flex-wrap" aria-label="Primary">
+          <a href="../investment-analyzer/InvestmentRiskAnalyzer.html" class="px-gutter-md py-2 rounded text-navy-muted hover:text-on-navy hover:bg-royal-hover font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-i="nav1" data-design-text-token="label-sm">ວິເຄາະການລົງທຶນ</a>
+          <a href="../export-guide/ExportFromLaos.html" class="px-gutter-md py-2 rounded text-navy-muted hover:text-on-navy hover:bg-royal-hover font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-i="nav2" data-design-text-token="label-sm">ສົ່ງອອກສິນຄ້າ</a>
+          <a href="InDepthBusinessAnalysis.html" class="px-gutter-md py-2 rounded bg-royal text-on-royal font-label text-label-sm whitespace-nowrap" data-i="nav3" data-design-text-token="label-sm">ວິເຄາະເຊີງລຶກ</a>
+          <a href="../legal-tax-guide/BusinessLawsAndTax.html" class="px-gutter-md py-2 rounded text-navy-muted hover:text-on-navy hover:bg-royal-hover font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-i="nav4" data-design-text-token="label-sm">ກົດໝາຍ ແລະ ພາສີ</a>
+          <a href="../account/ProfileAndBilling.html" class="px-gutter-md py-2 rounded text-navy-muted hover:text-on-navy hover:bg-royal-hover font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-i="nav5" data-design-text-token="label-sm">ບັນຊີ &amp; ຊຳລະເງິນ</a>
+        </nav>
+      </div>
+      <div class="flex gap-gutter-xs" role="group" aria-label="Language" id="langs">
+        <button type="button" data-l="lo" class="px-gutter-md py-1.5 rounded font-label text-label-sm bg-light-surface text-light-on-surface">ລາວ</button>
+        <button type="button" data-l="en" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted">EN</button>
+        <button type="button" data-l="zh" class="px-gutter-md py-1.5 rounded font-label text-label-sm text-navy-muted">中文</button>
+      </div>
+    </div>
+
+    <!-- Page Banner & Business Selector -->
+    <div class="max-w-6xl mx-auto px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-emerald" data-i="badge" data-design-text-token="label-sm">DEEP BUSINESS INTELLIGENCE</span>
+          <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-on-navy text-balance" data-i="title" data-design-text-token="headline-lg">ຂໍ້ມູນການວິເຄາະເຊີງລຶກຂອງທຸລະກິດ</h1>
+          <p class="font-body text-body-lg text-navy-muted max-w-prose" data-i="sub" data-design-text-token="body-lg">ກວດສອບຂໍ້ມູນພື້ນຖານຟຣີ ແລະ ກົດປົດລ໋ອກເພື່ອເບິ່ງຕົວເລກການເງິນ 5 ປີ, ຄູ່ແຂ່ງ ແລະ ຄ່າໃຊ້ຈ່າຍທັງໝົດ.</p>
+        </div>
+        <div id="statusBadge" class="inline-flex items-center gap-gutter-xs bg-warning-tint text-warning-text font-label text-label-sm rounded-full px-gutter-md py-1.5">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">lock</span>
+          <span data-i="lockedPill" data-design-text-token="label-sm">ຍັງບໍ່ທັນປົດລ໋ອກ</span>
+        </div>
+      </div>
+
+      <div class="bg-light-surface text-light-on-surface rounded-md p-gutter-md grid sm:grid-cols-3 gap-gutter-md items-end">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg" data-i="biz" data-design-text-token="label-lg">ປະເພດທຸລະກິດ</span>
+          <select id="sec" class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md"></select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg" data-i="loc" data-design-text-token="label-lg">ສະຖານທີ່</span>
+          <select id="loc" class="w-full border border-light-outline rounded p-2.5 bg-light-surface font-body text-body-md"></select>
+        </label>
+        <button type="button" id="unlockTop" class="bg-emerald hover:opacity-95 text-on-emerald font-label text-label-lg rounded py-2.5 px-gutter-lg inline-flex items-center justify-center gap-gutter-sm transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+          <span data-i="unlockBtn" data-design-text-token="label-lg">ປົດລ໋ອກຂໍ້ມູນເຕັມ ($50)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Synced Project Context Banner -->
+    <section id="projBanner" class="bg-royal-tint border border-royal/20 rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm flex-wrap">
+        <span class="material-symbols-outlined text-royal text-title-md" aria-hidden="true">auto_awesome</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-royal" data-i="projSync" data-design-text-token="label-sm">ຂໍ້ມູນຈາກໜ້າວິເຄາະການລົງທຶນ</span>
+          <span id="projTitle" class="font-headline text-title-md text-light-on-surface"></span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span id="projMeta" class="font-label text-label-sm bg-light-surface text-light-on-surface border border-light-outline-subtle rounded-full px-gutter-md py-1 tabular-nums"></span>
+        <span id="projScore" class="font-label text-label-sm bg-emerald-tint text-emerald-text rounded-full px-gutter-md py-1 tabular-nums"></span>
+        <a href="../investment-analyzer/InvestmentRiskAnalyzer.html" class="font-label text-label-sm text-royal hover:underline inline-flex items-center gap-gutter-xs" data-i="editAnalyzer">ແກ້ໄຂຂໍ້ມູນ</a>
+      </div>
+    </section>
+
+    <!-- Free Executive Preview -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-i="freeT" data-design-text-token="headline-md">ສະຫຼຸບພາບລວມ (ເບິ່ງຟຣີ)</h2>
+        <span class="bg-emerald-tint text-emerald-text font-label text-label-sm rounded-full px-gutter-md py-gutter-xs" data-i="freeTag" data-design-text-token="label-sm">ຟຣີ</span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <div class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-md text-light-on-surface-muted" data-i="m1" data-design-text-token="body-md">ຄວາມຕ້ອງການຕະຫຼາດ</span>
+          <span id="v1" class="font-headline text-headline-md text-emerald-text tabular-nums">ສູງ (+14%/ປີ)</span>
+        </div>
+        <div class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-md text-light-on-surface-muted" data-i="m2" data-design-text-token="body-md">ທຶນເລີ່ມຕົ້ນໂດຍປະມານ</span>
+          <span id="v2" class="font-headline text-headline-md text-light-on-surface tabular-nums">$120K – $450K</span>
+        </div>
+        <div class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-md text-light-on-surface-muted" data-i="m3" data-design-text-token="body-md">ໄລຍະຄືນທຶນ (Break-even)</span>
+          <span id="v3" class="font-headline text-headline-md text-light-on-surface tabular-nums">2.8 ປີ</span>
+        </div>
+        <div class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-md text-light-on-surface-muted" data-i="m4" data-design-text-token="body-md">ຜົນຕອບແທນ (IRR ຄາດຄະເນ)</span>
+          <span id="v4" class="font-headline text-headline-md text-royal tabular-nums">18.5%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gated / Unlockable Deep Analysis Section -->
+    <section class="relative flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-i="deepT" data-design-text-token="headline-md">ຂໍ້ມູນວິເຄາະເຊີງລຶກ (ສຳລັບນັກລົງທຶນ)</h2>
+      </div>
+
+      <!-- Paywall Gate Overlay (Hidden once unlocked) -->
+      <div id="gate" class="bg-light-surface-subtle border border-light-outline rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-royal-tint text-royal grid place-items-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-lg">
+          <h3 class="font-headline text-headline-md text-light-on-surface" data-i="gateT" data-design-text-token="headline-md">ປົດລ໋ອກບົດວິເຄາະທຸລະກິດສະບັບເຕັມ</h3>
+          <p class="font-body text-body-md text-light-on-surface-muted" data-i="gateS" data-design-text-token="body-md">ຈ່າຍຄັ້ງດຽວ $50 ເພື່ອເຂົ້າເຖິງຕາຕະລາງການເງິນ 5 ປີ, ລາຍຊື່ຄູ່ແຂ່ງຫຼັກ, ຄ່າທຳນຽມອອກໃບອະນຸຍາດທັງໝົດ ແລະ ແຜນຫຼຸດຄວາມສ່ຽງ.</p>
+        </div>
+        <ul class="grid sm:grid-cols-2 gap-gutter-sm text-left max-w-xl w-full font-body text-body-md text-light-on-surface">
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-emerald-text text-body-lg" aria-hidden="true">check_circle</span><span data-i="inc1">ຄາດຄະເນລາຍຮັບ-ລາຍຈ່າຍ 5 ປີ</span></li>
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-emerald-text text-body-lg" aria-hidden="true">check_circle</span><span data-i="inc2">ວິເຄາະຄູ່ແຂ່ງ ແລະ ສ່ວນແບ່ງຕະຫຼາດ</span></li>
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-emerald-text text-body-lg" aria-hidden="true">check_circle</span><span data-i="inc3">ຄ່າໃຊ້ຈ່າຍໃບອະນຸຍາດ &amp; ຄ່າໃຊ້ຈ່າຍແຝງ</span></li>
+          <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-emerald-text text-body-lg" aria-hidden="true">check_circle</span><span data-i="inc4">ແຜນຫຼຸດຄວາມສ່ຽງ ແລະ ທີ່ປຶກສາ</span></li>
+        </ul>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <button type="button" id="unlockMain" class="bg-royal hover:bg-royal-hover text-on-royal font-label text-label-lg rounded px-gutter-xl py-3 inline-flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span data-i="payBtn" data-design-text-token="label-lg">ຊຳລະ $50 ເພື່ອປົດລ໋ອກດຽວນີ້</span>
+          </button>
+          <button type="button" id="demoUnlock" class="border border-light-outline hover:bg-light-surface text-light-on-surface font-label text-label-lg rounded px-gutter-lg py-3 inline-flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            <span data-i="demoBtn" data-design-text-token="label-lg">ທົດລອງເບິ່ງຕົວຢ່າງ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked Deep-Dive Content (Revealed after payment) -->
+      <div id="deepContent" class="hidden grid md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- 1. 5-Year Financial Projection -->
+        <article class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-royal text-title-md" aria-hidden="true">trending_up</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-i="d1T" data-design-text-token="title-md">1. ຄາດຄະເນການເງິນ 5 ປີ (USD)</h3>
+            </div>
+            <span id="locTag" class="bg-royal-tint text-royal font-label text-label-sm rounded px-gutter-sm py-gutter-xs"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-body text-body-md">
+              <thead>
+                <tr class="border-b border-light-outline-subtle text-light-on-surface-muted font-label text-label-sm">
+                  <th class="py-2" data-i="thY">ປີ</th>
+                  <th class="py-2 text-right" data-i="thR">ລາຍຮັບ</th>
+                  <th class="py-2 text-right" data-i="thC">ຕົ້ນທຶນ</th>
+                  <th class="py-2 text-right" data-i="thP">ກຳໄລສຸດທິ</th>
+                </tr>
+              </thead>
+              <tbody id="finBody" class="divide-y divide-light-outline-subtle tabular-nums"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 2. Licensing & Hidden Fee Breakdown -->
+        <article class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-emerald-text text-title-md" aria-hidden="true">receipt_long</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-i="d2T" data-design-text-token="title-md">2. ລາຍລະອຽດຄ່າໃຊ້ຈ່າຍຈົດທະບຽນ ແລະ ໃບອະນຸຍາດ</h3>
+            </div>
+            <ul id="feeList" class="divide-y divide-light-outline-subtle font-body text-body-md"></ul>
+          </div>
+          <div class="bg-light-surface-subtle border border-light-outline-subtle rounded p-gutter-md flex justify-between items-center">
+            <span class="font-label text-label-lg text-light-on-surface" data-i="feeTotalL">ລວມຄ່າໃຊ້ຈ່າຍເລີ່ມຕົ້ນໂດຍປະມານ</span>
+            <b id="feeTotalV" class="font-headline text-title-md text-royal tabular-nums"></b>
+          </div>
+        </article>
+
+        <!-- 3. Competitor & Market Landscape -->
+        <article class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-royal text-title-md" aria-hidden="true">analytics</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-i="d3T" data-design-text-token="title-md">3. ສະພາບການແຂ່ງຂັນ ແລະ ໂອກາດຕະຫຼາດ</h3>
+          </div>
+          <p id="compText" class="font-body text-body-md text-light-on-surface-muted text-pretty"></p>
+          <ul id="compList" class="divide-y divide-light-outline-subtle font-body text-body-md"></ul>
+        </article>
+
+        <!-- 4. Risk Mitigation & Action Plan -->
+        <article class="bg-light-surface border border-light-outline-subtle rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-warning-text text-title-md" aria-hidden="true">shield</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-i="d4T" data-design-text-token="title-md">4. ແຜນຫຼຸດຄວາມສ່ຽງສຳຄັນ</h3>
+            </div>
+            <ul id="riskList" class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface list-disc pl-5"></ul>
+          </div>
+          <button type="button" data-ask class="w-full border border-royal text-royal hover:bg-royal hover:text-on-royal font-label text-label-lg rounded py-2.5 transition-colors duration-state-change" data-i="askPartner" data-design-text-token="label-lg">ປຶກສາທີມກົດໝາຍທ້ອງຖິ່ນ</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-light-outline-subtle text-center font-body text-label-sm text-light-on-surface-muted pt-gutter-lg pb-24 px-gutter-md" data-i="disc" data-design-text-token="label-sm">
+    ຂໍ້ມູນໃນ Demo ນີ້ເປັນຂໍ້ມູນຈຳລອງ ບໍ່ແມ່ນຄຳປຶກສາທາງກົດໝາຍ. ກະລຸນາກວດສອບກັບໜ່ວຍງານທາງການ.
+  </footer>
+
+  <!-- Payment Modal -->
+  <div id="modal" class="hidden fixed inset-0 bg-navy/60 grid place-items-center p-gutter-md z-50" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="bg-light-surface rounded-md max-w-sm w-full p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <h3 id="mTitle" class="font-headline text-title-md text-light-on-surface" data-i="pT">ຕົວຢ່າງການຊຳລະເງິນ</h3>
+        <button type="button" data-x class="text-light-on-surface-muted hover:text-light-on-surface" aria-label="Close">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="border border-light-outline-subtle rounded p-gutter-md flex justify-between items-center">
+        <span class="font-body text-body-md text-light-on-surface" data-i="pD">ບົດວິເຄາະເຊີງລຶກສະບັບເຕັມ</span>
+        <b class="font-headline text-title-md tabular-nums">$50</b>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <input class="w-full border border-light-outline rounded p-2 font-body text-body-md" value="4242 4242 4242 4242" aria-label="Card number">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <input class="w-full border border-light-outline rounded p-2 font-body text-body-md" value="12/28" aria-label="Expiry">
+          <input class="w-full border border-light-outline rounded p-2 font-body text-body-md" value="123" aria-label="CVC">
+        </div>
+      </div>
+      <p class="font-body text-label-sm text-light-on-surface-muted" data-i="ok">ນີ້ແມ່ນໜ້າຈໍຈຳລອງ ບໍ່ມີການຕັດເງິນຈິງ. ກົດຊຳລະເພື່ອປົດລ໋ອກຂໍ້ມູນທັນທີ.</p>
+      <div class="flex gap-gutter-sm">
+        <button type="button" id="confirmPay" class="flex-1 bg-emerald hover:opacity-95 text-on-emerald font-label text-label-lg rounded py-2.5" data-i="pay">ຊຳລະ $50</button>
+        <button type="button" data-x class="px-gutter-md border border-light-outline rounded font-label text-label-lg text-light-on-surface" data-i="cancel">ປິດ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Button & Drawer (hidden until signed in) -->
+  <button type="button" id="fab" class="hidden fixed right-4 bottom-4 z-40 inline-flex items-center gap-gutter-sm bg-royal hover:bg-royal-hover text-on-royal font-label text-label-lg rounded-full px-gutter-lg py-3 shadow-lg transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+    <span data-i="chatB" data-design-text-token="label-lg">ແຊັດ</span>
+  </button>
+
+  <aside id="chat" class="hidden fixed z-50 right-0 bottom-0 sm:right-4 sm:bottom-4 w-full sm:w-96 h-[32rem] max-h-screen bg-light-surface border border-light-outline-subtle rounded-t-md sm:rounded-md shadow-2xl flex flex-col" aria-label="Chat">
+    <div class="bg-navy text-on-navy rounded-t-md p-gutter-md flex items-center gap-gutter-sm">
+      <select id="cp" class="flex-1 text-light-on-surface bg-light-surface rounded p-1.5 font-body text-body-md" aria-label="Partner"></select>
+      <button type="button" data-x2 class="w-8 h-8 grid place-items-center rounded text-on-navy hover:bg-royal-hover" aria-label="Close">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div id="cm" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm bg-light-surface-subtle" aria-live="polite"></div>
+    <p class="font-body text-label-sm text-light-on-surface-muted px-gutter-md pt-gutter-xs" data-i="chatN" data-design-text-token="label-sm"></p>
+    <div class="p-gutter-md flex gap-gutter-sm">
+      <input id="ci" class="flex-1 border border-light-outline rounded p-2 font-body text-body-md text-light-on-surface bg-light-surface" data-ph="ph">
+      <button type="button" id="cs" class="bg-royal hover:bg-royal-hover text-on-royal font-label text-label-lg rounded px-gutter-md" data-i="send" data-design-text-token="label-lg"></button>
+    </div>
+  </aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const T={
+  lo:{nav1:"ວິເຄາະການລົງທຶນ",nav2:"ສົ່ງອອກສິນຄ້າ",nav3:"ວິເຄາະເຊີງລຶກ",nav4:"ກົດໝາຍ ແລະ ພາສີ",nav5:"ບັນຊີ & ຊຳລະເງິນ",badge:"ຂໍ້ມູນການວິເຄາະເຊີງລຶກ",title:"ຂໍ້ມູນການວິເຄາະເຊີງລຶກຂອງທຸລະກິດ",sub:"ກວດສອບຂໍ້ມູນພື້ນຖານຟຣີ ແລະ ກົດປົດລ໋ອກເພື່ອເບິ່ງຕົວເລກການເງິນ 5 ປີ, ຄູ່ແຂ່ງ ແລະ ຄ່າໃຊ້ຈ່າຍທັງໝົດ.",lockedPill:"ຍັງບໍ່ທັນປົດລ໋ອກ",unlockedPill:"ປົດລ໋ອກແລ້ວ",biz:"ປະເພດທຸລະກິດ",loc:"ສະຖານທີ່",unlockBtn:"ປົດລ໋ອກຂໍ້ມູນເຕັມ ($50)",freeT:"ສະຫຼຸບພາບລວມ (ເບິ່ງຟຣີ)",freeTag:"ຟຣີ",m1:"ຄວາມຕ້ອງການຕະຫຼາດ",m2:"ທຶນເລີ່ມຕົ້ນໂດຍປະມານ",m3:"ໄລຍະຄືນທຶນ (Break-even)",m4:"ຜົນຕອບແທນ (IRR ຄາດຄະເນ)",deepT:"ຂໍ້ມູນວິເຄາະເຊີງລຶກ (ສຳລັບນັກລົງທຶນ)",gateT:"ປົດລ໋ອກບົດວິເຄາະທຸລະກິດສະບັບເຕັມ",gateS:"ຈ່າຍຄັ້ງດຽວ $50 ເພື່ອເຂົ້າເຖິງຕາຕະລາງການເງິນ 5 ປີ, ລາຍຊື່ຄູ່ແຂ່ງຫຼັກ, ຄ່າທຳນຽມອອກໃບອະນຸຍາດທັງໝົດ ແລະ ແຜນຫຼຸດຄວາມສ່ຽງ.",inc1:"ຄາດຄະເນລາຍຮັບ-ລາຍຈ່າຍ 5 ປີ",inc2:"ວິເຄາະຄູ່ແຂ່ງ ແລະ ສ່ວນແບ່ງຕະຫຼາດ",inc3:"ຄ່າໃຊ້ຈ່າຍໃບອະນຸຍາດ & ຄ່າໃຊ້ຈ່າຍແຝງ",inc4:"ແຜນຫຼຸດຄວາມສ່ຽງ ແລະ ທີ່ປຶກສາ",payBtn:"ຊຳລະ $50 ເພື່ອປົດລ໋ອກດຽວນີ້",demoBtn:"ທົດລອງເບິ່ງຕົວຢ່າງ",d1T:"1. ຄາດຄະເນການເງິນ 5 ປີ (USD)",thY:"ປີ",thR:"ລາຍຮັບ",thC:"ຕົ້ນທຶນ",thP:"ກຳໄລສຸດທິ",d2T:"2. ລາຍລະອຽດຄ່າໃຊ້ຈ່າຍຈົດທະບຽນ ແລະ ໃບອະນຸຍາດ",feeTotalL:"ລວມຄ່າໃຊ້ຈ່າຍເລີ່ມຕົ້ນໂດຍປະມານ",d3T:"3. ສະພາບການແຂ່ງຂັນ ແລະ ໂອກາດຕະຫຼາດ",d4T:"4. ແຜນຫຼຸດຄວາມສ່ຽງສຳຄັນ",askPartner:"ປຶກສາທີມກົດໝາຍທ້ອງຖິ່ນ",pT:"ຕົວຢ່າງການຊຳລະເງິນ",pD:"ບົດວິເຄາະເຊີງລຶກສະບັບເຕັມ",ok:"ນີ້ແມ່ນໜ້າຈໍຈຳລອງ ບໍ່ມີການຕັດເງິນຈິງ. ກົດຊຳລະເພື່ອປົດລ໋ອກຂໍ້ມູນທັນທີ.",pay:"ຊຳລະ $50",cancel:"ປິດ",chatB:"ແຊັດ",chatN:"Demo: ຄຳຕອບເປັນແບບອັດຕະໂນມັດ ເພື່ອສະແດງຮູບແບບ",ph:"ພິມຂໍ້ຄວາມ...",send:"ສົ່ງ",disc:"ຂໍ້ມູນໃນ Demo ນີ້ເປັນຂໍ້ມູນຈຳລອງ ບໍ່ແມ່ນຄຳປຶກສາທາງກົດໝາຍ. ກະລຸນາກວດສອບກັບໜ່ວຍງານທາງການ.",
+    projSync:"ຂໍ້ມູນຈາກໜ້າວິເຄາະການລົງທຶນ",scoreLbl:"ຄະແນນຄວາມໜ້າລົງທຶນ",editAnalyzer:"ແກ້ໄຂຂໍ້ມູນ",
+    owns:{fdi:"ຕ່າງປະເທດ 100%",jv:"ຮ່ວມທຶນ (JV)",local:"ພາຍໃນ 100%"},
+    sec:{agri:"ໂຮງງານແປຮູບກະສິກຳ",energy:"ພະລັງງານສະອາດ",logi:"ໂລຈິສະຕິກ",hotel:"ໂຮງແຮມ-ທ່ອງທ່ຽວ"},lc:{vte:"ນະຄອນຫຼວງວຽງຈັນ",sez:"ເຂດເສດຖະກິດພິເສດ ສະຫວັນ-ເຊໂນ",lpb:"ຫຼວງພະບາງ"},
+    reply:["ສະບາຍດີ, ຂອບໃຈທີ່ຕິດຕໍ່. ທ່ານຕ້ອງການປຶກສາເລື່ອງໃບອະນຸຍາດຫຼືໂຄງສ້າງພາສີ?","ຮັບຊາບ. ທີມງານຈະສົ່ງລາຍລະອຽດການຈັດຕັ້ງບໍລິສັດໃຫ້ທ່ານ.","ສະດວກນັດໂທ 15 ນາທີ ມື້ອື່ນບໍ?"]},
+  en:{nav1:"Risk & Law",nav2:"Export Guide",nav3:"Deep Analysis",nav4:"Laws & Tax",nav5:"Account & Billing",badge:"DEEP BUSINESS INTELLIGENCE",title:"In-Depth Business Analysis",sub:"Review the free executive summary, then unlock the 5-year financials, competitor map, and full licensing cost breakdown.",lockedPill:"Locked",unlockedPill:"Unlocked",biz:"Business type",loc:"Location",unlockBtn:"Unlock Full Analysis ($50)",freeT:"Executive Summary (Free Preview)",freeTag:"Free",m1:"Market Demand",m2:"Estimated CapEx",m3:"Break-even Timeline",m4:"Projected IRR",deepT:"In-Depth Investor Intelligence",gateT:"Unlock the Full Business Analysis Report",gateS:"One-time $50 payment to access 5-year financial projections, key competitors, hidden licensing fees, and risk mitigation playbooks.",inc1:"5-year revenue & profit projection",inc2:"Competitor & market share analysis",inc3:"Licensing & hidden fee breakdown",inc4:"Risk mitigation & local advisor intro",payBtn:"Pay $50 to Unlock Now",demoBtn:"Preview Unlocked Sample",d1T:"1. 5-Year Financial Projection (USD)",thY:"Year",thR:"Revenue",thC:"Costs",thP:"Net Profit",d2T:"2. Registration & Licensing Cost Breakdown",feeTotalL:"Estimated Total Setup Cost",d3T:"3. Competitor & Market Landscape",d4T:"4. Key Risk Mitigation Plan",askPartner:"Consult Local Legal Team",pT:"Payment preview",pD:"Full In-Depth Business Analysis",ok:"Mock checkout screen. No real charge. Click Pay to unlock the report immediately.",pay:"Pay $50",cancel:"Close",chatB:"Chat",chatN:"Demo: replies are automatic to show the flow",ph:"Type a message...",send:"Send",disc:"Data in this demo is simulated and is not legal advice. Verify with official agencies.",
+    projSync:"Synced from Investment Analyzer",scoreLbl:"Investment Score",editAnalyzer:"Edit Inputs",
+    owns:{fdi:"100% Foreign",jv:"Joint Venture",local:"100% Local"},
+    sec:{agri:"Agro-processing plant",energy:"Clean energy",logi:"Logistics",hotel:"Hotel & tourism"},lc:{vte:"Vientiane Capital",sez:"Savan-Seno SEZ",lpb:"Luang Prabang"},
+    reply:["Hello, thanks for reaching out. Would you like advice on licensing or tax structure?","Noted. We will send the company setup breakdown today.","Can we book a 15-minute call tomorrow?"]},
+  zh:{nav1:"风险与法律",nav2:"出口指南",nav3:"深度分析",nav4:"法律与税务",nav5:"账户与支付",badge:"深度商业情报",title:"行业深度商业分析",sub:"免费查看执行摘要，点击解锁即可获取 5 年财务预测、竞争格局与完整牌照费用明细。",lockedPill:"未解锁",unlockedPill:"已解锁",biz:"业务类型",loc:"地点",unlockBtn:"解锁完整分析 ($50)",freeT:"执行摘要（免费预览）",freeTag:"免费",m1:"市场需求",m2:"预估初始投资",m3:"回本周期",m4:"预期 IRR",deepT:"投资者深度情报",gateT:"解锁完整行业分析报告",gateS:"一次性支付 $50，即可查看 5 年财务预测、主要竞争对手、隐性牌照费用及风险缓解方案。",inc1:"5 年营收与利润预测",inc2:"竞争对手与市场份额分析",inc3:"牌照与隐性费用明细",inc4:"风险缓解与本地顾问对接",payBtn:"立即支付 $50 解锁",demoBtn:"预览解锁示例",d1T:"1. 5 年财务预测 (USD)",thY:"年份",thR:"营收",thC:"成本",thP:"净利润",d2T:"2. 注册与牌照费用明细",feeTotalL:"预估总设立成本",d3T:"3. 竞争格局与市场机会",d4T:"4. 核心风险缓解方案",askPartner:"咨询本地法律团队",pT:"支付预览",pD:"完整深度商业分析报告",ok:"模拟界面，不会真实扣款。点击支付即可立即解锁。",pay:"支付 $50",cancel:"关闭",chatB:"聊天",chatN:"演示：回复为自动生成，仅展示流程",ph:"输入消息...",send:"发送",disc:"本演示数据均为模拟，不构成法律意见。请向官方机构核实。",
+    projSync:"已同步投资分析输入",scoreLbl:"投资评分",editAnalyzer:"修改输入",
+    owns:{fdi:"100% 外资",jv:"合资企业",local:"100% 本地"},
+    sec:{agri:"农产品加工厂",energy:"清洁能源",logi:"物流",hotel:"酒店旅游"},lc:{vte:"万象市",sez:"沙湾-色诺经济特区",lpb:"琅勃拉邦"},
+    reply:["您好，感谢联系。您想咨询牌照办理还是税务架构？","收到。我们今天会发送公司设立明细。","明天方便约 15 分钟通话吗？"]}
+};
+
+const DATA={
+  agri:{
+    m:[["ສູງ (+14%/ປີ)","High (+14%/yr)","高 (+14%/年)"],["$120K – $450K","$120K – $450K","$120K – $450K"],["2.8 ປີ","2.8 years","2.8 年"],["18.5%","18.5%","18.5%"]],
+    fin:[["Y1","$180K","$210K","-$30K"],["Y2","$320K","$260K","+$60K"],["Y3","$490K","$340K","+$150K"],["Y4","$640K","$410K","+$230K"],["Y5","$780K","$470K","+$310K"]],
+    fees:[
+      [["ໃບທະບຽນວິສາຫະກິດ & ພາສີ","Enterprise & Tax Registration","企业与税务登记"],650],
+      [["ໃບອະນຸຍາດໂຮງງານແປຮູບ","Processing Plant License","加工厂许可"],1800],
+      [["ການປະເມີນສິ່ງແວດລ້ອມ (IEE/ESIA)","Environmental Assessment (IEE)","环境影响评估"],3500],
+      [["ໃບຢັ້ງຢືນສຸຂະອະນາໄມພືດ (Phytosanitary)","Phytosanitary & Export Setup","植物检疫与出口备案"],900]
+    ],
+    comp:["ຕະຫຼາດແປຮູບກາເຟ, ມັນຕົ້ນ ແລະ ເຂົ້າ ຍັງມີຊ່ອງຫວ່າງສູງສຳລັບໂຮງງານທີ່ໄດ້ມາດຕະຖານສົ່ງອອກໄປຈີນ (GACC) ແລະ ໄທ. ຜູ້ຫຼິ້ນສ່ວນໃຫຍ່ເປັນຂະໜາດນ້ອຍ.","High demand for export-grade agro-processing (coffee, cassava, rice) targeting China (GACC) and Thailand. Most local competitors are small-scale.","面向中国（GACC）和泰国出口标准的农产品加工（咖啡、木薯、大米）需求旺盛，本地多数竞争者规模较小。"],
+    comps:[
+      [["ໂຮງງານແປຮູບພາກໃຕ້ (Bolaven)","Southern Agro Co-op (Bolaven)","南部农产品加工合作社"],"28%"],
+      [["ກຸ່ມສົ່ງອອກວຽງຈັນ","Vientiane Export Mills","万象出口加工厂"],"19%"],
+      [["ຜູ້ຜະລິດຂະໜາດນ້ອຍທ້ອງຖິ່ນ","Fragmented Small Processors","本地分散小型加工商"],"53%"]
+    ],
+    risks:[["ເຮັດສັນຍາຊື້ຂາຍລ່ວງໜ້າ (Contract Farming) ກັບກຸ່ມຊາວກະສິກອນ","Sign contract farming agreements to lock raw material supply","与农户签订订单农业合同以锁定原料供应"],["ຂໍໂຄຕາແຮງງານ ແລະ ຍົກເວັ້ນພາສີນຳເຂົ້າເຄື່ອງຈັກກ່ອນສັ່ງຊື້","Secure machinery import duty exemption before ordering equipment","订购设备前先申请机械进口免税批文"]]
+  },
+  energy:{
+    m:[["ສູງຫຼາຍ (+21%/ປີ)","Very High (+21%/yr)","极高 (+21%/年)"],["$1.2M – $5.0M","$1.2M – $5.0M","$1.2M – $5.0M"],["4.2 ປີ","4.2 years","4.2 年"],["16.2%","16.2%","16.2%"]],
+    fin:[["Y1","$420K","$680K","-$260K"],["Y2","$890K","$620K","+$270K"],["Y3","$1.15M","$640K","+$510K"],["Y4","$1.32M","$650K","+$670K"],["Y5","$1.48M","$660K","+$820K"]],
+    fees:[
+      [["ສັນຍາຊື້ຂາຍໄຟຟ້າ (PPA) & ສຳປະທານ","PPA & Concession Filing","购电协议与特许权申请"],12000],
+      [["ການປະເມີນຜົນກະທົບສິ່ງແວດລ້ອມ (ESIA)","Full ESIA Study","完整环境评估 (ESIA)"],18500],
+      [["ຄ່າທຳນຽມເຊື່ອມຕໍ່ຕາຂ່າຍໄຟຟ້າ (EDL)","EDL Grid Connection Fee","老挝国家电力并网费"],8200],
+      [["ທະບຽນວິສາຫະກິດ ແລະ ທີ່ປຶກສາກົດໝາຍ","Entity Setup & Legal","公司设立与法律顾问"],4500]
+    ],
+    comp:["ພະລັງງານແສງອາທິດ ແລະ ຊີວະມວນກຳລັງເຕີບໂຕໄວເພື່ອຕອບສະໜອງການສົ່ງອອກໄຟຟ້າໄປຫວຽດນາມ ແລະ ໄທ, ໂດຍສະເພາະໃນເຂດອຸດສາຫະກຳ.","Solar and biomass projects are expanding rapidly to serve industrial parks and power exports to Thailand and Vietnam.","光伏和生物质能项目增长迅速，主要服务工业园区及对泰国、越南的电力出口。"],
+    comps:[
+      [["ຜູ້ຜະລິດໄຟຟ້າເອກະຊົນ (IPP ຂະໜາດໃຫຍ່)","Regional IPP Consortiums","区域大型独立发电商"],"44%"],
+      [["ໂຄງການແສງອາທິດອຸດສາຫະກຳ","Industrial Solar Developers","工业光伏开发商"],"31%"],
+      [["ໂຄງການພະລັງງານຊີວະມວນ","Biomass & Mini-Hydro","生物质与小型水电"],"25%"]
+    ],
+    risks:[["ກວດສອບຄວາມສາມາດຮັບໄຟຟ້າຂອງສາຍສົ່ງ EDL ໃນພື້ນທີ່ກ່ອນເຊົ່າດິນ","Verify EDL substation capacity before signing land leases","签约租地前先核实 EDL 变电站并网容量"],["ກຳນົດເງື່ອນໄຂອັດຕາແລກປ່ຽນ USD/LAK ໃນສັນຍາ PPA","Structure USD-indexed tariff terms in the PPA","在购电协议中明确美元计价或汇率保护条款"]]
+  },
+  logi:{
+    m:[["ເຕີບໂຕໄວ (+18%/ປີ)","Fast Growth (+18%/yr)","快速增长 (+18%/年)"],["$250K – $900K","$250K – $900K","$250K – $900K"],["2.5 ປີ","2.5 years","2.5 年"],["21.0%","21.0%","21.0%"]],
+    fin:[["Y1","$310K","$290K","+$20K"],["Y2","$580K","$440K","+$140K"],["Y3","$820K","$570K","+$250K"],["Y4","$1.05M","$690K","+$360K"],["Y5","$1.28M","$810K","+$470K"]],
+    fees:[
+      [["ໃບອະນຸຍາດຂົນສົ່ງທາງບົກ","Road Transport Operator License","陆路运输经营许可"],2400],
+      [["ໃບອະນຸຍາດສາງສິນຄ້າ & ຜ່ານແດນ","Warehouse & Customs Bonded Permit","仓储与保税报关许可"],3800],
+      [["ຈົດທະບຽນວິສາຫະກິດ & ພາສີ","Enterprise & Tax Registration","企业与税务登记"],750],
+      [["ປະກັນໄພຂົນສົ່ງຂ້າມແດນ","Cross-border Fleet Insurance","跨境车队保险"],4200]
+    ],
+    comp:["ເສັ້ນທາງລົດໄຟ ລາວ-ຈີນ ແລະ ເຂດເສດຖະກິດພິເສດ ສະຫວັນ-ເຊໂນ ເພີ່ມຄວາມຕ້ອງການສາງສິນຄ້າເຢັນ (Cold Chain) ແລະ ບໍລິການເຄລຍພາສີ.","The Laos-China Railway and Savan-Seno SEZ drive strong demand for cold-chain warehousing and cross-border customs brokerage.","中老铁路与沙湾-色诺经济特区带动冷链仓储和跨境清关需求持续上升。"],
+    comps:[
+      [["ທ່າບົກ ແລະ ໂລຈິສະຕິກທາງລົດໄຟ","Dry Port & Rail Operators","陆港与铁路物流运营商"],"36%"],
+      [["ບໍລິສັດຂົນສົ່ງຂ້າມແດນ ໄທ-ລາວ","Thai-Lao Cross-border Fleets","泰老跨境运输车队"],"41%"],
+      [["ສາງສິນຄ້າ ແລະ ຕົວແທນພາສີທ້ອງຖິ່ນ","Local Customs & Cold Storage","本地清关与冷链仓储"],"23%"]
+    ],
+    risks:[["ຮ່ວມມືກັບຕົວແທນພາສີທ້ອງຖິ່ນທີ່ມີໃບອະນຸຍາດເຄລຍດ່ານໂດຍກົງ","Partner with licensed local customs brokers at key border gates","与重点口岸持牌本地报关行建立合作"],["ວາງລະບົບ GPS ແລະ ປະກັນສິນຄ້າຕາມມາດຕະຖານ CMR","Implement GPS tracking and CMR cargo insurance","部署 GPS 追踪并投保 CMR 国际货运险"]]
+  },
+  hotel:{
+    m:[["ຟື້ນຕົວສູງ (+16%/ປີ)","Strong Rebound (+16%/yr)","强劲复苏 (+16%/年)"],["$300K – $1.5M","$300K – $1.5M","$300K – $1.5M"],["3.4 ປີ","3.4 years","3.4 年"],["17.4%","17.4%","17.4%"]],
+    fin:[["Y1","$240K","$260K","-$20K"],["Y2","$460K","$350K","+$110K"],["Y3","$680K","$430K","+$250K"],["Y4","$840K","$490K","+$350K"],["Y5","$960K","$530K","+$430K"]],
+    fees:[
+      [["ໃບອະນຸຍາດດຳເນີນທຸລະກິດໂຮງແຮມ","Hotel Operating License","酒店经营许可"],1600],
+      [["ໃບອະນຸຍາດກໍ່ສ້າງ / ມໍລະດົກ (ຖ້າມີ)","Construction & Heritage Approval","建筑与遗产审批"],2800],
+      [["ມາດຕະຖານຄວາມປອດໄພ ແລະ ອັກຄີໄພ","Fire & Safety Certification","消防与安全认证"],950],
+      [["ທະບຽນວິສາຫະກິດ ແລະ ອາກອນ","Enterprise & Tax Setup","企业与税务登记"],700]
+    ],
+    comp:["ນັກທ່ອງທ່ຽວຈາກຈີນ, ໄທ ແລະ ເອີຣົບ ເພີ່ມຂຶ້ນຕໍ່ເນື່ອງໃນຫຼວງພະບາງ ແລະ ວຽງຈັນ; ໂຮງແຮມລະດັບ Boutique ມີອັດຕາການເຂົ້າພັກສູງ.","Rising arrivals from China, Thailand, and Europe keep occupancy high for boutique hotels in Luang Prabang and Vientiane.","来自中国、泰国和欧洲的游客持续增长，万象和琅勃拉邦精品酒店入住率表现突出。"],
+    comps:[
+      [["ໂຮງແຮມລະດັບ 4–5 ດາວ (ຕ່າງປະເທດ)","International 4–5 Star Chains","国际四五星级连锁酒店"],"33%"],
+      [["ບູຕິກໂຮງແຮມ (Boutique)","Heritage Boutique Hotels","遗产精品酒店"],"29%"],
+      [["ເຮືອນພັກ ແລະ ທີ່ພັກຂະໜາດນ້ອຍ","Guesthouses & Eco-Lodges","民宿与生态旅馆"],"38%"]
+    ],
+    risks:[["ກວດສອບກົດລະບຽບເຂດມໍລະດົກໂລກ UNESCO ກ່ອນອອກແບບອາຄານ","Check UNESCO heritage height and facade rules before design","建筑设计前须核查联合国教科文组织遗产区限高与风貌规定"],["ໃຊ້ລະບົບຈອງອອນໄລນ໌ (OTA) ແລະ ຮັບຊຳລະເງິນຫຼາຍສະກຸນ","Integrate global OTAs and multi-currency digital payments","接入国际 OTA 平台并支持多币种收款"]]
+  }
+};
+
+const PT=[
+  {n:"Mekong Legal Partners",k:{lo:"ບໍລິສັດກົດໝາຍ",en:"Law firm",zh:"律师事务所"}},
+  {n:"Lan Xang Accounting",k:{lo:"ບໍລິສັດບັນຊີ",en:"Accounting firm",zh:"会计事务所"}},
+  {n:"Indochina Export Marketing",k:{lo:"ບໍລິສັດການຕະຫຼາດ/ສົ່ງອອກ",en:"Export marketing agency",zh:"出口营销公司"}},
+  {n:"Savan SEZ Agents",k:{lo:"ຕົວແທນເຂດເສດຖະກິດພິເສດ",en:"SEZ agent",zh:"经济特区代理"}}
+];
+
+let lang="lo";
+try{const saved=localStorage.getItem("investlao_lang");if(saved&&T[saved])lang=saved;}catch(e){}
+let unlocked=false;
+const params=new URLSearchParams(location.search);
+let savedAnalysis=null;
+try{savedAnalysis=JSON.parse(localStorage.getItem("investlao_analysis")||"null");}catch(e){}
+let curSec=DATA[params.get("sec")]?params.get("sec"):(savedAnalysis&&DATA[savedAnalysis.sec]?savedAnalysis.sec:"agri");
+let curLoc=T.lo.lc[params.get("loc")]?params.get("loc"):(savedAnalysis&&T.lo.lc[savedAnalysis.loc]?savedAnalysis.loc:"vte");
+let curProj=(params.get("proj")!==null?params.get("proj"):(savedAnalysis&&savedAnalysis.proj?savedAnalysis.proj:""))||"";
+let curCap=Number(params.get("cap"))||(savedAnalysis&&Number(savedAnalysis.cap))||0;
+let curOwn=T.lo.owns[params.get("own")]?params.get("own"):(savedAnalysis&&T.lo.owns[savedAnalysis.own]?savedAnalysis.own:"fdi");
+let curScore=Number(params.get("sc"))||(savedAnalysis&&Number(savedAnalysis.sc))||82;
+const BASE_CAP={agri:250000,energy:2500000,logi:500000,hotel:750000};
+const MSG=PT.map(()=>[]);let cur=0;
+
+function fmtUsd(n){
+  const abs=Math.abs(n),sign=n<0?"-":(n>0?"+":"");
+  if(abs>=1e6)return sign+"$"+(abs/1e6).toFixed(2).replace(/\.00$/,"")+"M";
+  return sign+"$"+Math.round(abs/1e3)+"K";
+}
+function parseMoney(s){
+  const sign=s.startsWith("-")?-1:1;
+  const num=parseFloat(s.replace(/[^0-9.]/g,""));
+  return sign*(s.includes("M")?num*1e6:num*1e3);
+}
+
+function fill(){
+  const t=T[lang];
+  $("#sec").innerHTML=Object.entries(t.sec).map(([k,v])=>`<option value="${k}" ${k===curSec?"selected":""}>${v}</option>`).join("");
+  $("#loc").innerHTML=Object.entries(t.lc).map(([k,v])=>`<option value="${k}" ${k===curLoc?"selected":""}>${v}</option>`).join("");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]);
+  document.documentElement.lang=lang;
+  document.querySelectorAll("#langs button").forEach(b=>b.className="px-gutter-md py-1.5 rounded font-label text-label-sm "+(b.dataset.l===lang?"bg-light-surface text-light-on-surface":"text-navy-muted hover:text-on-navy"));
+  renderData();
+  chatR();
+}
+
+function renderData(){
+  const t=T[lang],ix={lo:0,en:1,zh:2}[lang],d=DATA[curSec];
+  const activeCap=curCap||BASE_CAP[curSec];
+  const scale=curCap?Math.max(0.25,Math.min(4,curCap/BASE_CAP[curSec])):1;
+  $("#projTitle").textContent=(curProj||t.sec[curSec])+" · "+t.lc[curLoc];
+  $("#projMeta").textContent=`$${activeCap.toLocaleString()} · ${t.owns[curOwn]}`;
+  $("#projScore").textContent=`${t.scoreLbl}: ${curScore}/100`;
+
+  $("#v1").textContent=d.m[0][ix];
+  $("#v2").textContent=curCap?`$${curCap.toLocaleString()}`:d.m[1][ix];
+  $("#v3").textContent=d.m[2][ix];
+  $("#v4").textContent=d.m[3][ix];
+  $("#locTag").textContent=t.lc[curLoc];
+
+  $("#finBody").innerHTML=d.fin.map(r=>{
+    const rev=parseMoney(r[1])*scale,cost=parseMoney(r[2])*scale,net=rev-cost;
+    const revStr=fmtUsd(rev).replace(/^\+/,""),costStr=fmtUsd(cost).replace(/^\+/,""),netStr=fmtUsd(net);
+    return `<tr><td class="py-2 font-label">${r[0]}</td><td class="py-2 text-right">${revStr}</td><td class="py-2 text-right text-light-on-surface-muted">${costStr}</td><td class="py-2 text-right font-label ${net>=0?"text-emerald-text":"text-error"}">${netStr}</td></tr>`;
+  }).join("");
+  const totalFee=d.fees.reduce((sum,f)=>sum+f[1],0);
+  $("#feeList").innerHTML=d.fees.map(f=>`<li class="py-gutter-sm flex justify-between items-center gap-gutter-sm"><span>${f[0][ix]}</span><b class="font-label tabular-nums">$${f[1].toLocaleString()}</b></li>`).join("");
+  $("#feeTotalV").textContent="$"+totalFee.toLocaleString();
+  $("#compText").textContent=d.comp[ix];
+  $("#compList").innerHTML=d.comps.map(c=>`<li class="py-gutter-sm flex justify-between items-center gap-gutter-sm"><span>${c[0][ix]}</span><span class="font-label text-label-sm bg-light-surface-muted text-light-on-surface rounded-full px-gutter-sm py-gutter-xs tabular-nums">${c[1]}</span></li>`).join("");
+  $("#riskList").innerHTML=d.risks.map(r=>`<li>${r[ix]}</li>`).join("");
+
+  if(unlocked){
+    $("#gate").classList.add("hidden");
+    $("#deepContent").classList.remove("hidden");
+    $("#unlockTop").classList.add("hidden");
+    $("#statusBadge").className="inline-flex items-center gap-gutter-xs bg-emerald-tint text-emerald-text font-label text-label-sm rounded-full px-gutter-md py-1.5";
+    $("#statusBadge").innerHTML=`<span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span><span>${t.unlockedPill}</span>`;
+  }
+}
+
+function openModal(){$("#modal").classList.remove("hidden");}
+function closeModal(){$("#modal").classList.add("hidden");}
+
+function isSignedIn(){
+  try{const u=JSON.parse(localStorage.getItem("investlao_user")||"null");return !!(u&&u.signedIn);}catch(e){return false;}
+}
+function syncChatAuth(){
+  const ok=isSignedIn();
+  const n5=document.querySelector('a[data-i="nav5"]');
+  if(n5)n5.href=ok?"../account/ProfileAndBilling.html":"../account/Login.html";
+  if(!ok){$("#fab").classList.add("hidden");$("#chat").classList.add("hidden");}
+  else if($("#chat").classList.contains("hidden")){$("#fab").classList.remove("hidden");}
+}
+
+function chatR(){
+  $("#cp").innerHTML=PT.map((p,i)=>`<option value="${i}" ${i===cur?"selected":""}>${p.n} (${p.k[lang]})</option>`).join("");
+  $("#cm").innerHTML=MSG[cur].map(m=>`<div class="flex ${m.me?"justify-end":""}"><div class="max-w-[80%] rounded-md px-gutter-md py-gutter-sm font-body text-body-md ${m.me?"bg-royal text-on-royal":"bg-light-surface border border-light-outline-subtle text-light-on-surface"}">${m.t.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</div></div>`).join("");
+  $("#cm").scrollTop=1e6;
+}
+function openChat(i){if(!isSignedIn())return;cur=i;$("#chat").classList.remove("hidden");$("#fab").classList.add("hidden");chatR();$("#ci").focus();}
+function sendC(){
+  const v=$("#ci").value.trim();if(!v)return;
+  const k=cur;MSG[k].push({me:1,t:v});$("#ci").value="";chatR();
+  setTimeout(()=>{const r=T[lang].reply;MSG[k].push({t:r[Math.min(Math.floor(MSG[k].length/2),r.length-1)]});if(cur===k)chatR();},700);
+}
+
+$("#sec").onchange=e=>{curSec=e.target.value;renderData();};
+$("#loc").onchange=e=>{curLoc=e.target.value;renderData();};
+$("#unlockTop").onclick=openModal;
+$("#unlockMain").onclick=openModal;
+$("#demoUnlock").onclick=()=>{unlocked=true;renderData();};
+$("#confirmPay").onclick=()=>{unlocked=true;closeModal();renderData();};
+$("#fab").onclick=()=>openChat(cur);
+$("#cs").onclick=sendC;
+$("#ci").onkeydown=e=>{if(e.key==="Enter")sendC();};
+$("#cp").onchange=e=>{cur=+e.target.value;chatR();};
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal();};
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.l){lang=b.dataset.l;try{localStorage.setItem("investlao_lang",lang);}catch(err){}fill();}
+  else if(b.dataset.x!==undefined)closeModal();
+  else if(b.dataset.ask!==undefined)openChat(0);
+  else if(b.dataset.x2!==undefined){$("#chat").classList.add("hidden");syncChatAuth();}
+});
+
+fill();
+syncChatAuth();
+</script>
+
+
+</body></html>
